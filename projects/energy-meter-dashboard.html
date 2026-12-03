@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A second-year energy meter monitoring project using a Secure Elite 440, Ethernet, Node-RED, and an HTML/CSS dashboard.">
+  <title>Dashboard for Energy Meter | Project Details</title>
+  <link href="../assets/img/Favicon.png" rel="icon" type="image/png">
+  <style>
+    :root { --ink: #18181b; --orange: #c2410c; --muted: #71717a; --line: #e7e5e4; --paper: #fff; --page: #faf9f6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.65 Arial, sans-serif; }
+    .page { width: min(1240px, calc(100% - 40px)); margin: auto; padding: 10px 0 64px; }
+    .topline { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 24px; line-height: 1.2; }
+    .back { color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--orange); }
+    .tag { padding: 13px 19px; border-radius: 999px; background: #fff0e6; color: var(--orange); font-size: 20px; font-weight: 800; text-transform: uppercase; }
+    h1 { max-width: 1220px; margin: 24px 0 20px; font-size: clamp(44px, 7vw, 82px); font-weight: 800; line-height: 1.16; letter-spacing: -.025em; }
+    .meta { margin: 0; color: var(--orange); font-size: 24px; font-weight: 700; }
+    .showcase { margin: 28px 0 0; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: #27272a; box-shadow: 0 18px 32px #18181b20; }
+    .showcase img { display: block; width: 100%; height: clamp(240px, 48vw, 430px); object-fit: contain; }
+    .showcase figcaption { padding: 9px 16px; background: #fff; color: var(--muted); font-size: 11px; text-align: center; }
+    .card { margin-top: 24px; padding: 25px 30px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); box-shadow: 0 8px 22px #18181b0b; }
+    h2 { margin: 0 0 11px; font-family: Georgia, serif; font-size: 21px; line-height: 1.3; }
+    h2:not(:first-child) { margin-top: 20px; }
+    p, li { color: var(--muted); font-size: 13px; }
+    p { margin: 0 0 11px; }
+    p:last-child { margin-bottom: 0; }
+    .objectives { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin: 0; padding: 0; list-style: none; }
+    .objectives li { position: relative; margin: 0; padding-left: 16px; line-height: 1.45; }
+    .objectives li::before { position: absolute; left: 0; color: var(--orange); content: "✓"; font-weight: 700; }
+    .working { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .flow-card { display: flex; min-height: 180px; flex-direction: column; align-items: center; justify-content: space-evenly; padding: 14px; border: 1px solid var(--line); border-radius: 9px; background: #faf9f6; text-align: center; }
+    .flow-card strong { font-size: 13px; }
+    .flow-card .arrow { color: var(--orange); font-size: 14px; line-height: 1; }
+    .tech { margin: 0; }
+    @media (max-width: 600px) {
+      .page { width: min(100% - 28px, 1240px); padding-top: 14px; }
+      .topline { gap: 8px; font-size: 16px; }
+      .tag { padding: 9px 12px; font-size: 13px; }
+      h1 { margin-top: 24px; font-size: clamp(37px, 9vw, 58px); }
+      .meta { font-size: 17px; }
+      .showcase img { height: 250px; }
+      .card { padding: 21px 18px; }
+      .objectives, .working { grid-template-columns: 1fr; }
+      .flow-card { min-height: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline">
+      <a class="back" href="../index.html#academic-projects">← Back to projects</a>
+      <span class="tag">Academic Core Project</span>
+    </div>
+    <h1>Dashboard for Energy Meter</h1>
+    <p class="meta">Second Year · Electrical Measurements</p>
+
+    <figure class="showcase">
+      <img src="../assets/img/projects/energy-meter-dashboard/system-architecture.png" alt="System architecture: Secure Elite 440 meter sends readings over Ethernet to Node-RED, then to an HTML and CSS web dashboard">
+      <figcaption>Reconstructed system architecture illustration; the original project files were lost.</figcaption>
+    </figure>
+
+    <section class="card">
+      <h2>About Project</h2>
+      <p>This second-year Electrical Engineering project demonstrated a web-based way to monitor electrical measurements from a single Secure Elite 440 multifunction energy meter. Ethernet provided the communication path, Node-RED handled data flow and integration, and a simple HTML and CSS dashboard presented the received meter data.</p>
+      <h2>Project Outcome</h2>
+      <p>The project connected a physical electrical measuring device with a software dashboard, making meter information easier to view than relying only on the meter display or raw communication data. It provided an early practical foundation in instrumentation, network communication, Node-RED workflows, and basic web development.</p>
+    </section>
+
+    <section class="card">
+      <h2>Objectives</h2>
+      <ul class="objectives">
+        <li>Monitor data from a Secure Elite 440 multifunction meter.</li>
+        <li>Transfer meter readings over Ethernet.</li>
+        <li>Receive, process, and route data with Node-RED.</li>
+        <li>Present electrical measurements in an HTML/CSS dashboard.</li>
+        <li>Demonstrate the path from electrical measurement to web visualization.</li>
+        <li>Build a foundation for more advanced IoT energy monitoring projects.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>System Working</h2>
+      <div class="working">
+        <div class="flow-card">
+          <strong>Secure Elite 440 Meter</strong><span class="arrow">↓</span>
+          <strong>Electrical Measurements</strong><span class="arrow">↓</span>
+          <strong>Ethernet Communication</strong><span class="arrow">↓</span>
+          <strong>Node-RED Data Handling</strong>
+        </div>
+        <div class="flow-card">
+          <strong>Node-RED</strong><span class="arrow">↓</span>
+          <strong>Data Processing &amp; Routing</strong><span class="arrow">↓</span>
+          <strong>HTML &amp; CSS Dashboard</strong><span class="arrow">↓</span>
+          <strong>Meter Data Displayed to User</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Technology</h2>
+      <p class="tech">Secure Elite 440 · Ethernet · Node-RED · HTML · CSS</p>
+    </section>
+  </main>
+</body>
+</html>
