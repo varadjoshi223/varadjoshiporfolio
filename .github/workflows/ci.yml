@@ -4,37 +4,35 @@ on:
   push:
     branches:
       - main
-
   pull_request:
     branches:
       - main
+
+permissions:
+  contents: read
 
 jobs:
   validate:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify index.html exists
+      - name: Verify website files
         run: |
-          if [ ! -f index.html ]; then
-            echo "index.html not found!"
-            exit 1
-          fi
+          test -f index.html
+          test -d assets
+          test -d projects
+          echo "Website files found."
 
-      - name: Verify assets folder exists
-        run: |
-          if [ ! -d assets ]; then
-            echo "assets folder not found!"
-            exit 1
-          fi
-
-      - name: Upload Website Artifact
+      - name: Upload website artifact
         uses: actions/upload-artifact@v4
         with:
-          name: portfolio-artifact
+          name: portfolio-website
           path: |
             index.html
             assets/
+            projects/
+            .nojekyll
+          if-no-files-found: error
